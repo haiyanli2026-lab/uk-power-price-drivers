@@ -1,6 +1,6 @@
 # What drives the GB wholesale power price?
 
-**Live dashboard:** [add your Streamlit link here]
+**Live dashboard:** https://uk-power-price-drivers.streamlit.app/
 
 An analysis of daily GB wholesale power prices (Jan 2025 to Nov 2026) against their fundamental drivers: gas, wind, solar and demand. Built with free public data.
 
