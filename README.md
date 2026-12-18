@@ -10,7 +10,7 @@ An analysis of daily GB wholesale power prices (Jan 2025 to Nov 2026) against th
 - **Residual demand (demand minus wind) is the best single volume signal** (r = 0.58), stronger than demand (0.35) or wind (-0.37) alone.
 - **Weekdays cost ~£15.6/MWh more than weekends.** About half of that gap is explained by lower weekend demand.
 - **A four-driver model explains 79% of daily price movement** (R² = 0.79).
-- **Scarcity is non-linear.** On 8 Jan 2025 the price averaged £336/MWh against a gas fuel cost of £84, with residual demand in the top 1% of days. The linear model under-predicted it by over £200, showing that prices spike sharply once the system is tight.
+- **Scarcity is non-linear.** On 8 Jan 2025 the price averaged £336/MWh against a gas fuel cost of £84, with residual demand in the top 1% of days. The linear model under-predicted it by around £190, showing that prices spike sharply once the system is tight.
 
 ## Data sources
 | Data | Source |
