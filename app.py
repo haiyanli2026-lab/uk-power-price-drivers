@@ -64,8 +64,17 @@ with c2:
     st.plotly_chart(px.bar(eff, x="Price impact (£/MWh)", y="Driver", orientation="h"),
                     width="stretch")
 
+# ---------- Chart 4: model fit ----------
+st.subheader("4. How well do four drivers explain the price?")
+fit_df = v.rename(columns={"price_avg": "Actual price", "predicted": "Model prediction"})
+st.plotly_chart(px.line(fit_df, x="date", y=["Actual price", "Model prediction"],
+                        labels={"value": "£/MWh", "variable": "", "date": ""}), width="stretch")
+st.markdown(f"Gas, wind, demand and the weekend together explain **{model.rsquared:.0%}** of daily "
+            "price movement. Where the lines split apart, something the model doesn't capture "
+            "(usually scarcity) is moving the price.")
+
 # ---------- Scenario tool ----------
-st.subheader("4. Scenario tool: what would the price be?")
+st.subheader("5. Scenario tool: what would the price be?")
 s1, s2, s3, s4 = st.columns(4)
 gas = s1.slider("Gas fuel cost (£/MWh)", 50, 250, int(df["gas_fuel_cost"].median()))
 wind = s2.slider("Wind (GW)", 0, 25, int(df["wind_gw"].median()))
@@ -76,7 +85,7 @@ pred = model.predict(pd.DataFrame({"gas_fuel_cost": [gas], "wind_gw": [wind],
 st.metric("Model-predicted daily price", f"£{pred:.0f}/MWh")
 
 # ---------- Surprise days ----------
-st.subheader("5. Days the model could not explain")
+st.subheader("6. Days the model could not explain")
 st.markdown("Large positive surprises are usually **scarcity days**: cold, low wind and a tight system.")
 st.dataframe(v.nlargest(10, "surprise").assign(date=lambda x: x["date"].dt.date)[["date", "price_avg", "predicted", "surprise",
                                          "wind_gw", "residual_demand_gw"]].round(1),
